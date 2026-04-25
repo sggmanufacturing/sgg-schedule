@@ -1,0 +1,10 @@
+SGG Manufacturing — Production Schedule
+=======================================
+
+Copyright © 2025 SGG Manufacturing. All rights reserved.
+
+This software is proprietary to SGG Manufacturing and is
+provided for internal business use only.
+
+Redistribution, resale or modification without written
+permission from SGG Manufacturing is not permitted.

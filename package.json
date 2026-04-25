@@ -1,0 +1,77 @@
+{
+  "name": "sgg-schedule",
+  "productName": "SGG Production Schedule",
+  "version": "1.2.2",
+  "description": "SGG Manufacturing — Production Schedule, Loading Lists & Fabbys Tracker",
+  "main": "main.js",
+  "author": "SGG Manufacturing",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win --x64",
+    "build:win32": "electron-builder --win --ia32",
+    "release": "electron-builder --win --x64 --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.4"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.sgg.schedule",
+    "productName": "SGG Production Schedule",
+    "copyright": "Copyright © 2025 SGG Manufacturing",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "assets/**/*"
+    ],
+    "publish": {
+      "provider": "github",
+      "owner": "sggmanufacturing",
+      "repo": "sgg-schedule",
+      "private": true
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SGG Schedule",
+      "license": "LICENSE.txt",
+      "installerSidebar": "assets/installer-sidebar.bmp",
+      "runAfterFinish": true
+    },
+    "portable": {
+      "artifactName": "SGG-Schedule-Portable-${version}.exe"
+    }
+  }
+}
